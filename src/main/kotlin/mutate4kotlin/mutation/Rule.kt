@@ -1,0 +1,45 @@
+package mutate4kotlin.mutation
+
+data class Rule(val id: String, val category: String, val description: String)
+
+object Rules {
+    const val VERSION = "1"
+
+    fun rule(category: String, name: String, description: String) = Rule("$category.$name", category, description)
+
+    val PLUS_TO_MINUS = rule("arithmetic", "plus-to-minus", "+ -> -")
+    val MINUS_TO_PLUS = rule("arithmetic", "minus-to-plus", "- -> +")
+    val TIMES_TO_DIV = rule("arithmetic", "times-to-div", "* -> /")
+    val DIV_TO_TIMES = rule("arithmetic", "div-to-times", "/ -> *")
+    val REM_TO_TIMES = rule("arithmetic", "rem-to-times", "% -> *")
+    val PLUS_ASSIGN_TO_MINUS = rule("arithmetic", "plus-assign-to-minus-assign", "+= -> -=")
+    val MINUS_ASSIGN_TO_PLUS = rule("arithmetic", "minus-assign-to-plus-assign", "-= -> +=")
+    val TIMES_ASSIGN_TO_DIV = rule("arithmetic", "times-assign-to-div-assign", "*= -> /=")
+    val DIV_ASSIGN_TO_TIMES = rule("arithmetic", "div-assign-to-times-assign", "/= -> *=")
+    val INCREMENT_TO_DECREMENT = rule("arithmetic", "increment-to-decrement", "++ -> --")
+    val DECREMENT_TO_INCREMENT = rule("arithmetic", "decrement-to-increment", "-- -> ++")
+    val REMOVE_UNARY_MINUS = rule("arithmetic", "remove-unary-minus", "-x -> x")
+    val GT_TO_GTE = rule("comparison", "gt-to-gte", "> -> >=")
+    val GTE_TO_GT = rule("comparison", "gte-to-gt", ">= -> >")
+    val LT_TO_LTE = rule("comparison", "lt-to-lte", "< -> <=")
+    val LTE_TO_LT = rule("comparison", "lte-to-lt", "<= -> <")
+    val EQ_TO_NEQ = rule("equality", "eq-to-neq", "== -> !=")
+    val NEQ_TO_EQ = rule("equality", "neq-to-eq", "!= -> ==")
+    val IDENTITY_TO_NOT = rule("equality", "identity-to-not-identity", "=== -> !==")
+    val NOT_IDENTITY_TO_IDENTITY = rule("equality", "not-identity-to-identity", "!== -> ===")
+    val AND_TO_OR = rule("logic", "and-to-or", "&& -> ||")
+    val OR_TO_AND = rule("logic", "or-to-and", "|| -> &&")
+    val TRUE_TO_FALSE = rule("boolean", "true-to-false", "true -> false")
+    val FALSE_TO_TRUE = rule("boolean", "false-to-true", "false -> true")
+    val ZERO_TO_ONE = rule("constant", "zero-to-one", "0 -> 1")
+    val ONE_TO_ZERO = rule("constant", "one-to-zero", "1 -> 0")
+    val NEGATE_IF = rule("conditional", "negate-if-condition", "if (c) -> if (!(c))")
+    val NEGATE_WHEN = rule("conditional", "negate-when-condition", "when { c -> } -> when { !(c) -> }")
+    val REMOVE_NEGATION = rule("conditional", "remove-negation", "!x -> x")
+    val INCLUSIVE_TO_EXCLUSIVE = rule("range", "inclusive-to-exclusive", ".. -> ..<")
+    val EXCLUSIVE_TO_INCLUSIVE = rule("range", "exclusive-to-inclusive", "..< -> ..")
+    val UNTIL_TO_INCLUSIVE = rule("range", "until-to-inclusive", "until -> ..")
+    val ELVIS_TO_RIGHT = rule("null-safety", "elvis-to-right", "a ?: b -> b")
+    val ELVIS_TO_ASSERT = rule("null-safety", "elvis-to-not-null-assert", "a ?: b -> a!!")
+    val RETURN_VALUE = rule("return", "replace-return-value", "return x -> default")
+}

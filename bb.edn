@@ -1,0 +1,9 @@
+{:tasks
+ {mutate4kotlin
+  {:doc "Run mutate4kotlin on one Kotlin source file of the project in the current directory"
+   :requires ([babashka.fs :as fs])
+   :task (let [config (or (System/getProperty "babashka.config") *file*)
+               home (str (fs/parent (fs/absolutize config)))
+               launcher (str (fs/path home "bin" "mutate4kotlin"))
+               result (apply shell {:continue true} launcher *command-line-args*)]
+           (System/exit (:exit result)))}}}
